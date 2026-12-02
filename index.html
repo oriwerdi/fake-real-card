@@ -6,16 +6,39 @@
     <title>PokéVerify AI - Real vs. Fake Pokémon Card Detector</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
+            background-color: #070b14;
             color: #f8fafc;
         }
+
+        /* Rich Collector Studio Background with Subtle Holographic & Pokéball Geometry */
+        .studio-bg {
+            background-color: #070b14;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(7, 11, 20, 0.95));
+        }
+
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* True Standard Pokémon TCG Card Aspect Ratio: 2.5 inches x 3.5 inches (5 / 7 = 0.7143) */
+        .pokemon-card-ratio {
+            aspect-ratio: 5 / 7;
+        }
+
         /* Subtle animated scanner line effect */
         @keyframes scanLine {
             0% { top: 0%; opacity: 0; }
@@ -28,48 +51,67 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
-            box-shadow: 0 0 15px #38bdf8, 0 0 30px #818cf8;
+            background: linear-gradient(90deg, transparent, #38bdf8, #f43f5e, #fbbf24, transparent);
+            box-shadow: 0 0 16px #38bdf8, 0 0 32px #f43f5e;
             animation: scanLine 2.2s infinite ease-in-out;
         }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #1e293b;
+            background: #0f172a;
         }
         ::-webkit-scrollbar-thumb {
-            background: #475569;
+            background: #334155;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+            background: #475569;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen flex flex-col studio-bg text-slate-100 selection:bg-rose-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Decorative Ambient SVG Watermark Layer -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed -top-32 -right-32 w-[520px] h-[520px] pointer-events-none opacity-[0.04] z-0">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <circle cx="100" cy="100" r="90" stroke="white" stroke-width="10"/>
+            <path d="M10 100H72M128 100H190" stroke="white" stroke-width="10"/>
+            <circle cx="100" cy="100" r="28" stroke="white" stroke-width="10"/>
+            <circle cx="100" cy="100" r="12" fill="white"/>
+        </svg>
+    </div>
+    <div class="fixed -bottom-40 -left-32 w-[480px] h-[480px] pointer-events-none opacity-[0.035] rotate-12 z-0">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <circle cx="100" cy="100" r="90" stroke="white" stroke-width="10"/>
+            <path d="M10 100H72M128 100H190" stroke="white" stroke-width="10"/>
+            <circle cx="100" cy="100" r="28" stroke="white" stroke-width="10"/>
+        </svg>
+    </div>
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+    <header class="sticky top-0 z-30 bg-slate-950/75 backdrop-blur-xl border-b border-white/10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-red-500/20">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-rose-500 to-amber-400 flex items-center justify-center shadow-lg shadow-rose-500/25 ring-1 ring-white/20">
                     <i class="fa-solid fa-shield-halved text-white text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
                         PokéVerify <span class="text-rose-500">AI</span>
                     </h1>
-                    <p class="text-[11px] text-slate-400 hidden sm:block">Authentic Card Forensics & Detection</p>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Authentic TCG Forensics & Dual-Side Scanner</p>
                 </div>
             </div>
 
             <!-- Settings Button (For GitHub Pages API Key configuration) -->
-            <button onclick="openSettingsModal()" class="flex items-center space-x-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition-all shadow-sm">
+            <button onclick="openSettingsModal()" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-xs sm:text-sm font-medium text-slate-200 transition-all shadow-md">
                 <i class="fa-solid fa-key text-amber-400"></i>
                 <span>API Key</span>
-                <span id="key-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="key-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             </button>
         </div>
     </header>
@@ -78,18 +120,18 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <main class="relative z-10 flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
         
         <!-- Hero Info -->
         <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-3">
-                <i class="fa-solid fa-sparkles"></i> AI Visual Forensics Engine
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/25 mb-3 shadow-sm">
+                <i class="fa-solid fa-sparkles text-amber-400"></i> Pro Card Authentication Studio
             </span>
             <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
                 Is Your Pokémon Card Real or Fake?
             </h2>
-            <p class="text-sm sm:text-base text-slate-400">
-                Capture a clear photo or upload an image of your card. Our AI inspects typography, holofoil patterns, card texture, energy icons, and copyright alignment to detect counterfeits.
+            <p class="text-sm sm:text-base text-slate-300/80">
+                Align your card inside the true <strong class="text-white">2.5" × 3.5"</strong> TCG frame. Scan just the <strong class="text-white">Front</strong>, or optionally add the <strong class="text-sky-300">Back</strong> for deeper swirl & color verification.
             </p>
         </div>
 
@@ -97,146 +139,207 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             <!-- Left Column: Image Capture / Upload & Preview -->
-            <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+            <div class="lg:col-span-6 bg-slate-900/75 backdrop-blur-xl border border-white/10 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                
+                <!-- Header + Reset -->
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
                         <i class="fa-solid fa-camera text-rose-500"></i> Card Scanner
                     </h3>
-                    <button id="reset-btn" onclick="resetScanner()" class="hidden text-xs font-medium text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg transition">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                    <button id="reset-all-btn" onclick="resetAllCards()" class="hidden text-xs font-medium text-slate-300 hover:text-white bg-slate-800/90 hover:bg-slate-700 border border-white/10 px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset All
                     </button>
                 </div>
 
-                <!-- Mode Selector Tabs -->
-                <div id="input-tabs" class="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-xl border border-slate-800 mb-4">
-                    <button id="tab-camera" onclick="switchMode('camera')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition">
+                <!-- Card Side Selector (Front Required / Back Optional) -->
+                <div class="grid grid-cols-2 gap-2.5 mb-4">
+                    <button id="side-btn-front" onclick="selectCardSide('front')" class="relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border-2 border-rose-500 bg-rose-500/10 text-left transition-all">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-7 h-9 rounded bg-slate-800 border border-white/15 flex items-center justify-center shrink-0 overflow-hidden" id="thumb-front-box">
+                                <i class="fa-solid fa-id-card text-rose-400 text-xs" id="thumb-front-icon"></i>
+                                <img id="thumb-front-img" src="" alt="Front" class="hidden w-full h-full object-cover">
+                            </div>
+                            <div class="truncate">
+                                <span class="block text-xs sm:text-sm font-bold text-white truncate">Front Side</span>
+                                <span id="status-front-label" class="block text-[10px] font-semibold text-rose-300">Required</span>
+                            </div>
+                        </div>
+                        <i id="check-front-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm hidden shrink-0"></i>
+                    </button>
+
+                    <button id="side-btn-back" onclick="selectCardSide('back')" class="relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border border-white/10 bg-slate-950/60 hover:bg-slate-800/60 text-left transition-all">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-7 h-9 rounded bg-blue-950/80 border border-blue-400/20 flex items-center justify-center shrink-0 overflow-hidden" id="thumb-back-box">
+                                <i class="fa-solid fa-compact-disc text-sky-400 text-xs" id="thumb-back-icon"></i>
+                                <img id="thumb-back-img" src="" alt="Back" class="hidden w-full h-full object-cover">
+                            </div>
+                            <div class="truncate">
+                                <span class="block text-xs sm:text-sm font-bold text-slate-200 truncate">Back Side</span>
+                                <span id="status-back-label" class="block text-[10px] font-medium text-slate-400">Optional</span>
+                            </div>
+                        </div>
+                        <i id="check-back-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm hidden shrink-0"></i>
+                    </button>
+                </div>
+
+                <!-- Input Source Tabs (Live Camera vs Upload Photo) -->
+                <div id="input-tabs" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/90 rounded-xl border border-white/10 mb-4">
+                    <button id="tab-camera" onclick="switchMode('camera')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition">
                         <i class="fa-solid fa-video"></i> Live Camera
                     </button>
-                    <button id="tab-upload" onclick="switchMode('upload')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition">
+                    <button id="tab-upload" onclick="switchMode('upload')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition">
                         <i class="fa-solid fa-cloud-arrow-up"></i> Upload Photo
                     </button>
                 </div>
 
-                <!-- Viewport Box (Camera / Upload Dropzone / Captured Image) -->
-                <div class="relative w-full aspect-[3/4] max-h-[460px] mx-auto bg-slate-950 rounded-2xl border-2 border-dashed border-slate-700 overflow-hidden flex flex-col items-center justify-center group">
-                    
-                    <!-- 1. Camera View -->
-                    <div id="camera-view" class="w-full h-full relative flex flex-col items-center justify-center">
-                        <video id="video-feed" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+                <!-- True 2.5" x 3.5" (5:7) Pokémon Card Viewport Container -->
+                <div class="flex justify-center">
+                    <div class="relative w-full max-w-[310px] sm:max-w-[330px] pokemon-card-ratio bg-slate-950 rounded-[18px] border-2 border-dashed border-slate-700/90 overflow-hidden flex flex-col items-center justify-center group shadow-inner">
                         
-                        <!-- Card Alignment Guide Overlay -->
-                        <div id="card-guide" class="hidden absolute inset-6 border-2 border-white/40 rounded-xl pointer-events-none flex flex-col justify-between p-3">
-                            <div class="flex justify-between">
-                                <span class="w-4 h-4 border-t-2 border-l-2 border-rose-500 rounded-tl"></span>
-                                <span class="w-4 h-4 border-t-2 border-r-2 border-rose-500 rounded-tr"></span>
+                        <!-- 1. Camera View -->
+                        <div id="camera-view" class="w-full h-full relative flex flex-col items-center justify-center">
+                            <video id="video-feed" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+                            
+                            <!-- True TCG Card Alignment Overlay -->
+                            <div id="card-guide" class="hidden absolute inset-3.5 border-2 border-white/45 rounded-[14px] pointer-events-none flex flex-col justify-between p-3 shadow-[0_0_0_9999px_rgba(2,6,23,0.45)]">
+                                <div class="flex justify-between items-start">
+                                    <span class="w-5 h-5 border-t-[3px] border-l-[3px] border-rose-500 rounded-tl-lg"></span>
+                                    <span id="guide-side-badge" class="text-[10px] font-bold uppercase tracking-wider bg-rose-600/90 text-white px-2.5 py-0.5 rounded-full shadow">
+                                        FRONT OF CARD
+                                    </span>
+                                    <span class="w-5 h-5 border-t-[3px] border-r-[3px] border-rose-500 rounded-tr-lg"></span>
+                                </div>
+                                <span class="text-[11px] text-center bg-slate-950/75 text-white/95 px-3 py-1 rounded-full backdrop-blur-md self-center border border-white/10">
+                                    Fit card edges to frame
+                                </span>
+                                <div class="flex justify-between items-end">
+                                    <span class="w-5 h-5 border-b-[3px] border-l-[3px] border-rose-500 rounded-bl-lg"></span>
+                                    <span class="text-[10px] text-slate-300/80 font-mono">2.5" × 3.5"</span>
+                                    <span class="w-5 h-5 border-b-[3px] border-r-[3px] border-rose-500 rounded-br-lg"></span>
+                                </div>
                             </div>
-                            <span class="text-[11px] text-center bg-black/60 text-white/90 px-2.5 py-1 rounded-full backdrop-blur-sm self-center">
-                                Align card inside frame
-                            </span>
-                            <div class="flex justify-between">
-                                <span class="w-4 h-4 border-b-2 border-l-2 border-rose-500 rounded-bl"></span>
-                                <span class="w-4 h-4 border-b-2 border-r-2 border-rose-500 rounded-br"></span>
+
+                            <!-- Camera Placeholder / Start Prompt -->
+                            <div id="camera-placeholder" class="text-center p-5">
+                                <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-center mx-auto mb-3.5 text-rose-400 shadow-lg">
+                                    <i class="fa-solid fa-camera text-xl"></i>
+                                </div>
+                                <p id="camera-prompt-title" class="text-sm font-bold text-slate-200 mb-1">Scan Card Front</p>
+                                <p class="text-xs text-slate-400 mb-4 leading-relaxed">Open camera to align your card inside the 2.5" × 3.5" TCG border.</p>
+                                <button onclick="startCamera()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-rose-600/25 transition">
+                                    Enable Camera
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Camera Placeholder / Start Prompt -->
-                        <div id="camera-placeholder" class="text-center p-6">
-                            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
-                                <i class="fa-solid fa-camera text-2xl"></i>
+                        <!-- 2. Upload Dropzone View -->
+                        <div id="upload-view" class="hidden w-full h-full flex flex-col items-center justify-center p-5 text-center cursor-pointer hover:bg-slate-900/60 transition" onclick="document.getElementById('file-input').click()">
+                            <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-center mx-auto mb-3.5 text-indigo-400 group-hover:scale-105 transition-transform shadow-lg">
+                                <i class="fa-solid fa-file-image text-xl"></i>
                             </div>
-                            <p class="text-sm font-medium text-slate-300 mb-1">Camera is Ready</p>
-                            <p class="text-xs text-slate-500 mb-4">Allow camera access to scan a physical card directly.</p>
-                            <button onclick="startCamera()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow-lg shadow-rose-600/20 transition">
-                                Enable Camera
-                            </button>
+                            <p id="upload-prompt-title" class="text-sm font-bold text-slate-200 mb-1">Upload Front Image</p>
+                            <p class="text-xs text-slate-400 max-w-[220px] leading-relaxed">Tap to choose a sharp photo of your card (JPG, PNG, WEBP).</p>
                         </div>
-                    </div>
 
-                    <!-- 2. Upload Dropzone View -->
-                    <div id="upload-view" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-slate-900/50 transition" onclick="document.getElementById('file-input').click()">
-                        <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
-                        <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-4 text-indigo-400 group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-file-image text-2xl"></i>
-                        </div>
-                        <p class="text-sm font-semibold text-slate-200 mb-1">Click to upload card image</p>
-                        <p class="text-xs text-slate-500 max-w-xs">Supports JPG, PNG, WEBP. Ensure lighting is bright and text is sharp.</p>
-                    </div>
+                        <!-- 3. Captured / Preview Image View -->
+                        <div id="preview-view" class="hidden w-full h-full relative bg-slate-950">
+                            <img id="captured-image" src="" alt="Captured Pokémon Card" class="w-full h-full object-cover">
+                            
+                            <!-- Top Pill Showing Which Side + Retake Button -->
+                            <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between z-10">
+                                <span id="preview-side-tag" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md text-white border border-white/15">
+                                    FRONT CAPTURED
+                                </span>
+                                <button onclick="retakeCurrentSide()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-950/80 hover:bg-rose-600 backdrop-blur-md text-slate-200 hover:text-white border border-white/15 transition">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Retake
+                                </button>
+                            </div>
 
-                    <!-- 3. Captured / Preview Image View -->
-                    <div id="preview-view" class="hidden w-full h-full relative bg-slate-950">
-                        <img id="captured-image" src="" alt="Captured Pokémon Card" class="w-full h-full object-contain">
-                        <!-- Scanning Laser Animation -->
-                        <div id="scan-overlay" class="hidden absolute inset-0 bg-indigo-950/30 backdrop-blur-[1px]">
-                            <div class="scanner-bar"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="bg-slate-900/90 border border-slate-700 px-4 py-2.5 rounded-xl flex items-center gap-3 shadow-2xl">
-                                    <i class="fa-solid fa-circle-notch fa-spin text-sky-400 text-lg"></i>
-                                    <span class="text-xs sm:text-sm font-semibold text-white">Inspecting Card Details...</span>
+                            <!-- Scanning Laser Animation -->
+                            <div id="scan-overlay" class="hidden absolute inset-0 bg-indigo-950/40 backdrop-blur-[1px] z-20">
+                                <div class="scanner-bar"></div>
+                                <div class="absolute inset-0 flex items-center justify-center p-4">
+                                    <div class="bg-slate-950/90 border border-white/15 px-4 py-2.5 rounded-xl flex items-center gap-2.5 shadow-2xl">
+                                        <i class="fa-solid fa-circle-notch fa-spin text-sky-400 text-base"></i>
+                                        <span class="text-xs font-bold text-white">Analyzing Card...</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
 
                 <!-- Hidden Canvas for Snapshot Capture -->
                 <canvas id="capture-canvas" class="hidden"></canvas>
 
-                <!-- Action Buttons -->
-                <div class="mt-4 flex flex-col sm:flex-row gap-3">
-                    <!-- Capture Snapshot Button -->
-                    <button id="capture-btn" onclick="capturePhoto()" class="hidden w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                        <i class="fa-solid fa-camera"></i> Capture Photo
+                <!-- Camera / Action Controls -->
+                <div class="mt-5 flex flex-col gap-2.5">
+                    <!-- Capture & Flip Row -->
+                    <div id="camera-controls-row" class="hidden flex gap-2.5">
+                        <button id="capture-btn" onclick="capturePhoto()" class="flex-grow py-3.5 px-5 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white font-bold text-sm shadow-lg shadow-rose-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                            <i class="fa-solid fa-camera"></i> <span id="capture-btn-text">Capture Front</span>
+                        </button>
+                        <button id="flip-camera-btn" onclick="flipCamera()" title="Switch Camera" class="py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-white/10 flex items-center justify-center transition">
+                            <i class="fa-solid fa-camera-rotate"></i>
+                        </button>
+                    </div>
+
+                    <!-- Optional Prompt to Add Back Side after Front is captured -->
+                    <button id="add-back-cta" onclick="selectCardSide('back')" class="hidden w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-sky-300 border border-sky-500/30 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-plus-circle"></i> Add Back of Card (Optional - Boosts Accuracy)
                     </button>
 
-                    <!-- Switch Camera (Front/Back) Button -->
-                    <button id="flip-camera-btn" onclick="flipCamera()" class="hidden py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-camera-rotate"></i>
-                    </button>
-
-                    <!-- Analyze Card Button -->
-                    <button id="analyze-btn" onclick="analyzeCard()" class="hidden w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                        <i class="fa-solid fa-magnifying-glass-chart"></i> Detect Real or Fake
+                    <!-- Analyze Card Button (Shown whenever Front is ready) -->
+                    <button id="analyze-btn" onclick="analyzeCard()" class="hidden w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> <span id="analyze-btn-text">Detect Real or Fake</span>
                     </button>
                 </div>
 
                 <!-- Tips for Best Accuracy -->
-                <div class="mt-5 pt-4 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-center">
-                    <div class="p-2 rounded-xl bg-slate-950/60">
+                <div class="mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+                    <div class="p-2 rounded-xl bg-slate-950/60 border border-white/5">
                         <i class="fa-solid fa-sun text-amber-400 text-xs mb-1 block"></i>
-                        <span class="text-[11px] text-slate-400 block">Good Lighting</span>
+                        <span class="text-[11px] text-slate-400 block">Bright Light</span>
                     </div>
-                    <div class="p-2 rounded-xl bg-slate-950/60">
-                        <i class="fa-solid fa-font text-sky-400 text-xs mb-1 block"></i>
-                        <span class="text-[11px] text-slate-400 block">Sharp Text</span>
+                    <div class="p-2 rounded-xl bg-slate-950/60 border border-white/5">
+                        <i class="fa-solid fa-crop-simple text-rose-400 text-xs mb-1 block"></i>
+                        <span class="text-[11px] text-slate-400 block">Fill 5:7 Frame</span>
                     </div>
-                    <div class="p-2 rounded-xl bg-slate-950/60">
-                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400 text-xs mb-1 block"></i>
-                        <span class="text-[11px] text-slate-400 block">Show Holo/Texture</span>
+                    <div class="p-2 rounded-xl bg-slate-950/60 border border-white/5">
+                        <i class="fa-solid fa-layer-group text-sky-400 text-xs mb-1 block"></i>
+                        <span class="text-[11px] text-slate-400 block">Front + Back</span>
                     </div>
                 </div>
             </div>
 
             <!-- Right Column: Analysis Results -->
-            <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl min-h-[420px] flex flex-col">
-                <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2 mb-4">
-                    <i class="fa-solid fa-clipboard-check text-sky-400"></i> Verification Report
-                </h3>
+            <div class="lg:col-span-6 bg-slate-900/75 backdrop-blur-xl border border-white/10 rounded-3xl p-4 sm:p-6 shadow-2xl min-h-[460px] flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-sky-400"></i> Verification Report
+                    </h3>
+                    <span id="scan-scope-badge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-white/10">
+                        Front Only
+                    </span>
+                </div>
 
                 <!-- Empty Initial State -->
-                <div id="result-empty" class="flex-grow flex flex-col items-center justify-center text-center p-6 border border-slate-800/80 rounded-2xl bg-slate-950/40">
-                    <div class="w-16 h-16 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 text-slate-500">
+                <div id="result-empty" class="flex-grow flex flex-col items-center justify-center text-center p-6 border border-white/10 rounded-2xl bg-slate-950/50">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-center mb-4 text-slate-400 shadow-inner">
                         <i class="fa-solid fa-microscope text-2xl"></i>
                     </div>
-                    <h4 class="font-semibold text-slate-300 text-base mb-1">Awaiting Card Scan</h4>
-                    <p class="text-xs sm:text-sm text-slate-500 max-w-sm">
-                        Capture or upload a Pokémon card on the left and click <strong class="text-slate-300">"Detect Real or Fake"</strong> to run a full authenticity inspection.
+                    <h4 class="font-bold text-slate-200 text-base mb-1.5">Awaiting Card Scan</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Capture or upload the <strong class="text-white">Front</strong> of your Pokémon card (and optionally the <strong class="text-sky-300">Back</strong>), then click <strong class="text-white">"Detect Real or Fake"</strong>.
                     </p>
                 </div>
 
                 <!-- Loading Skeleton State -->
                 <div id="result-loading" class="hidden flex-grow flex flex-col justify-center space-y-4 p-4">
                     <div class="h-24 bg-slate-800/70 rounded-2xl animate-pulse"></div>
-                    <div class="h-12 bg-slate-800/70 rounded-xl animate-pulse"></div>
+                    <div class="h-14 bg-slate-800/70 rounded-xl animate-pulse"></div>
                     <div class="space-y-2.5">
                         <div class="h-4 bg-slate-800/70 rounded w-3/4 animate-pulse"></div>
                         <div class="h-4 bg-slate-800/70 rounded w-full animate-pulse"></div>
@@ -276,7 +379,7 @@
                     </div>
 
                     <!-- Summary Explanation -->
-                    <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                    <div class="bg-slate-950/70 border border-white/10 rounded-xl p-4">
                         <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Forensic Summary</h5>
                         <p id="verdict-summary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
                     </div>
@@ -290,10 +393,10 @@
                     </div>
 
                     <!-- Helpful Tip / Disclaimer -->
-                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-2.5 text-xs text-amber-200/90">
+                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-2.5 text-xs text-amber-200/90">
                         <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
                         <p>
-                            <strong>Collector Tip:</strong> Also check the physical card thickness, light test (real English cards have a black ink core layer), and textured fingerprint ridges on Full Art/VMAX/GX cards.
+                            <strong>Collector Tip:</strong> On the back of real English cards, look for deep navy blue shading and crisp white light-swirl details around the Pokéball—fakes often look washed-out or overly purple.
                         </p>
                     </div>
                 </div>
@@ -302,13 +405,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+    <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-500">
         <p>PokéVerify AI &bull; Ready for GitHub Pages Deployment &bull; Powered by Gemini Vision AI</p>
     </footer>
 
     <!-- API Key Configuration Modal (Essential for GitHub Pages static hosting) -->
-    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-lg text-white flex items-center gap-2">
                     <i class="fa-solid fa-key text-amber-400"></i> Gemini API Key Setup
@@ -318,7 +421,7 @@
                 </button>
             </div>
             <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-                When hosting on <strong>GitHub Pages</strong>, enter your free Google Gemini API key below. It is saved securely in your browser's <code class="text-amber-300">localStorage</code> and never sent anywhere else.
+                When hosting on <strong>GitHub Pages</strong>, enter your free Google Gemini API key below. It is saved locally in your browser's <code class="text-amber-300">localStorage</code> and never sent anywhere else.
             </p>
             <div class="mb-4">
                 <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Google Gemini API Key</label>
@@ -342,24 +445,28 @@
         // =========================================================================
         // STATE & CONFIGURATION
         // =========================================================================
-        // Leave default empty so Canvas injects automatically; falls back to localStorage on GitHub Pages
         const DEFAULT_ENV_KEY = ""; 
         let currentMode = 'camera'; // 'camera' or 'upload'
+        let activeSide = 'front';   // 'front' or 'back'
         let videoStream = null;
-        let facingMode = 'environment'; // Prefer rear camera on mobile devices
-        let capturedBase64 = null;
-        let capturedMimeType = 'image/jpeg';
+        let facingMode = 'environment';
+
+        // Store images separately for Front (required) and Back (optional)
+        const cardImages = {
+            front: null, // { base64, dataUrl, mimeType }
+            back: null
+        };
 
         // =========================================================================
         // INITIALIZATION
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
             updateKeyStatusIndicator();
-            // Load saved key into input field if available
             const savedKey = localStorage.getItem('gemini_api_key');
             if (savedKey) {
                 document.getElementById('api-key-input').value = savedKey;
             }
+            refreshScannerUI();
         });
 
         function getEffectiveApiKey() {
@@ -390,7 +497,7 @@
             const styles = {
                 error: 'bg-rose-950/95 border-rose-500/50 text-rose-100',
                 success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100',
-                info: 'bg-slate-900/95 border-slate-700 text-slate-100'
+                info: 'bg-slate-900/95 border-white/15 text-slate-100'
             };
             const icons = {
                 error: 'fa-circle-exclamation text-rose-400',
@@ -412,7 +519,7 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 4500);
+            }, 4200);
         }
 
         // =========================================================================
@@ -446,43 +553,162 @@
         }
 
         // =========================================================================
-        // CAMERA & IMAGE UPLOAD HANDLING
+        // SIDE SELECTION (FRONT vs BACK) & VIEW STATE MANAGEMENT
         // =========================================================================
-        function switchMode(mode) {
-            currentMode = mode;
-            const tabCamera = document.getElementById('tab-camera');
-            const tabUpload = document.getElementById('tab-upload');
-            const cameraView = document.getElementById('camera-view');
-            const uploadView = document.getElementById('upload-view');
-            const previewView = document.getElementById('preview-view');
-
-            // Reset preview if switching modes
-            capturedBase64 = null;
-            previewView.classList.add('hidden');
-            document.getElementById('analyze-btn').classList.add('hidden');
-            document.getElementById('reset-btn').classList.add('hidden');
-
-            if (mode === 'camera') {
-                tabCamera.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition";
-                tabUpload.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
-                cameraView.classList.remove('hidden');
-                uploadView.classList.add('hidden');
-                
-                if (videoStream) {
-                    document.getElementById('capture-btn').classList.remove('hidden');
-                    document.getElementById('flip-camera-btn').classList.remove('hidden');
-                }
-            } else {
-                stopCamera();
-                tabUpload.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition";
-                tabCamera.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
-                uploadView.classList.remove('hidden');
-                cameraView.classList.add('hidden');
-                document.getElementById('capture-btn').classList.add('hidden');
-                document.getElementById('flip-camera-btn').classList.add('hidden');
+        function selectCardSide(side) {
+            activeSide = side;
+            refreshScannerUI();
+            // If switching to an empty side while in camera mode, automatically start camera if stream wasn't running
+            if (!cardImages[side] && currentMode === 'camera' && videoStream) {
+                document.getElementById('video-feed').classList.remove('hidden');
+                document.getElementById('card-guide').classList.remove('hidden');
+                document.getElementById('camera-placeholder').classList.add('hidden');
             }
         }
 
+        function switchMode(mode) {
+            currentMode = mode;
+            if (mode === 'upload') {
+                stopCamera();
+            }
+            refreshScannerUI();
+        }
+
+        function refreshScannerUI() {
+            // 1. Update Side Selector Pills & Thumbnails
+            const btnFront = document.getElementById('side-btn-front');
+            const btnBack = document.getElementById('side-btn-back');
+
+            if (activeSide === 'front') {
+                btnFront.className = "relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border-2 border-rose-500 bg-rose-500/15 text-left transition-all shadow-md";
+                btnBack.className = "relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border border-white/10 bg-slate-950/60 hover:bg-slate-800/60 text-left transition-all";
+            } else {
+                btnFront.className = "relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border border-white/10 bg-slate-950/60 hover:bg-slate-800/60 text-left transition-all";
+                btnBack.className = "relative flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition-all shadow-md";
+            }
+
+            // Front Thumbnail Status
+            if (cardImages.front) {
+                document.getElementById('thumb-front-img').src = cardImages.front.dataUrl;
+                document.getElementById('thumb-front-img').classList.remove('hidden');
+                document.getElementById('thumb-front-icon').classList.add('hidden');
+                document.getElementById('check-front-icon').classList.remove('hidden');
+                document.getElementById('status-front-label').textContent = "Ready";
+                document.getElementById('status-front-label').className = "block text-[10px] font-bold text-emerald-400";
+            } else {
+                document.getElementById('thumb-front-img').classList.add('hidden');
+                document.getElementById('thumb-front-icon').classList.remove('hidden');
+                document.getElementById('check-front-icon').classList.add('hidden');
+                document.getElementById('status-front-label').textContent = "Required";
+                document.getElementById('status-front-label').className = "block text-[10px] font-semibold text-rose-300";
+            }
+
+            // Back Thumbnail Status
+            if (cardImages.back) {
+                document.getElementById('thumb-back-img').src = cardImages.back.dataUrl;
+                document.getElementById('thumb-back-img').classList.remove('hidden');
+                document.getElementById('thumb-back-icon').classList.add('hidden');
+                document.getElementById('check-back-icon').classList.remove('hidden');
+                document.getElementById('status-back-label').textContent = "Added";
+                document.getElementById('status-back-label').className = "block text-[10px] font-bold text-emerald-400";
+            } else {
+                document.getElementById('thumb-back-img').classList.add('hidden');
+                document.getElementById('thumb-back-icon').classList.remove('hidden');
+                document.getElementById('check-back-icon').classList.add('hidden');
+                document.getElementById('status-back-label').textContent = "Optional";
+                document.getElementById('status-back-label').className = "block text-[10px] font-medium text-slate-400";
+            }
+
+            // 2. Update Mode Tabs (Camera / Upload)
+            const tabCamera = document.getElementById('tab-camera');
+            const tabUpload = document.getElementById('tab-upload');
+            if (currentMode === 'camera') {
+                tabCamera.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition";
+                tabUpload.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
+            } else {
+                tabUpload.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 bg-slate-800 text-white shadow transition";
+                tabCamera.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
+            }
+
+            // 3. Update Dynamic Text Labels for Active Side
+            const sideLabel = activeSide === 'front' ? 'Front' : 'Back';
+            document.getElementById('camera-prompt-title').textContent = `Scan Card ${sideLabel}`;
+            document.getElementById('upload-prompt-title').textContent = `Upload ${sideLabel} Image`;
+            document.getElementById('capture-btn-text').textContent = `Capture ${sideLabel}`;
+            
+            const guideBadge = document.getElementById('guide-side-badge');
+            guideBadge.textContent = `${sideLabel.toUpperCase()} OF CARD`;
+            guideBadge.className = activeSide === 'front'
+                ? "text-[10px] font-bold uppercase tracking-wider bg-rose-600/90 text-white px-2.5 py-0.5 rounded-full shadow"
+                : "text-[10px] font-bold uppercase tracking-wider bg-sky-600/90 text-white px-2.5 py-0.5 rounded-full shadow";
+
+            // 4. Determine Viewport Visibility (Captured Preview vs Camera vs Upload)
+            const cameraView = document.getElementById('camera-view');
+            const uploadView = document.getElementById('upload-view');
+            const previewView = document.getElementById('preview-view');
+            const cameraControls = document.getElementById('camera-controls-row');
+
+            if (cardImages[activeSide]) {
+                // Show captured preview for this side
+                cameraView.classList.add('hidden');
+                uploadView.classList.add('hidden');
+                cameraControls.classList.add('hidden');
+
+                previewView.classList.remove('hidden');
+                document.getElementById('captured-image').src = cardImages[activeSide].dataUrl;
+                document.getElementById('preview-side-tag').textContent = `${sideLabel.toUpperCase()} CAPTURED`;
+            } else {
+                // Show Camera or Upload input for this side
+                previewView.classList.add('hidden');
+                if (currentMode === 'camera') {
+                    cameraView.classList.remove('hidden');
+                    uploadView.classList.add('hidden');
+                    if (videoStream) {
+                        document.getElementById('video-feed').classList.remove('hidden');
+                        document.getElementById('card-guide').classList.remove('hidden');
+                        document.getElementById('camera-placeholder').classList.add('hidden');
+                        cameraControls.classList.remove('hidden');
+                    } else {
+                        document.getElementById('video-feed').classList.add('hidden');
+                        document.getElementById('card-guide').classList.add('hidden');
+                        document.getElementById('camera-placeholder').classList.remove('hidden');
+                        cameraControls.classList.add('hidden');
+                    }
+                } else {
+                    cameraView.classList.add('hidden');
+                    uploadView.classList.remove('hidden');
+                    cameraControls.classList.add('hidden');
+                }
+            }
+
+            // 5. Update Action Buttons (Analyze, Add Back CTA, Reset All)
+            const hasAnyImage = Boolean(cardImages.front || cardImages.back);
+            document.getElementById('reset-all-btn').classList.toggle('hidden', !hasAnyImage);
+
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const addBackCta = document.getElementById('add-back-cta');
+
+            if (cardImages.front) {
+                analyzeBtn.classList.remove('hidden');
+                document.getElementById('analyze-btn-text').textContent = cardImages.back 
+                    ? "Detect Real or Fake (Front + Back)" 
+                    : "Detect Real or Fake (Front Only)";
+                
+                // Show helpful optional prompt to add back if back isn't added yet and user is currently viewing front
+                if (!cardImages.back && activeSide === 'front') {
+                    addBackCta.classList.remove('hidden');
+                } else {
+                    addBackCta.classList.add('hidden');
+                }
+            } else {
+                analyzeBtn.classList.add('hidden');
+                addBackCta.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // CAMERA & IMAGE UPLOAD HANDLING
+        // =========================================================================
         async function startCamera() {
             try {
                 if (videoStream) {
@@ -492,22 +718,17 @@
                     video: {
                         facingMode: facingMode,
                         width: { ideal: 1280 },
-                        height: { ideal: 1600 }
+                        height: { ideal: 1792 } // Matches 5:7 aspect ratio closely
                     },
                     audio: false
                 };
                 videoStream = await navigator.mediaDevices.getUserMedia(constraints);
                 const videoEl = document.getElementById('video-feed');
                 videoEl.srcObject = videoStream;
-                videoEl.classList.remove('hidden');
-
-                document.getElementById('camera-placeholder').classList.add('hidden');
-                document.getElementById('card-guide').classList.remove('hidden');
-                document.getElementById('capture-btn').classList.remove('hidden');
-                document.getElementById('flip-camera-btn').classList.remove('hidden');
+                refreshScannerUI();
             } catch (err) {
                 console.error("Camera error:", err);
-                showToast('Unable to access camera. Check permissions or use "Upload Photo".', 'error');
+                showToast('Unable to access camera. Check permissions or switch to "Upload Photo".', 'error');
             }
         }
 
@@ -516,10 +737,6 @@
                 videoStream.getTracks().forEach(track => track.stop());
                 videoStream = null;
             }
-            const videoEl = document.getElementById('video-feed');
-            videoEl.classList.add('hidden');
-            document.getElementById('card-guide').classList.add('hidden');
-            document.getElementById('camera-placeholder').classList.remove('hidden');
         }
 
         function flipCamera() {
@@ -532,31 +749,44 @@
             const canvas = document.getElementById('capture-canvas');
             if (!videoEl.videoWidth) return;
 
-            // Resize if needed to keep payload crisp yet fast (< 1200px max dimension)
-            const maxDim = 1200;
-            let w = videoEl.videoWidth;
-            let h = videoEl.videoHeight;
-            if (w > maxDim || h > maxDim) {
-                if (w > h) {
-                    h = Math.round((h * maxDim) / w);
-                    w = maxDim;
-                } else {
-                    w = Math.round((w * maxDim) / h);
-                    h = maxDim;
-                }
+            // Crop center of video stream to match true 5:7 Pokémon card aspect ratio
+            const targetRatio = 5 / 7;
+            const vw = videoEl.videoWidth;
+            const vh = videoEl.videoHeight;
+            const videoRatio = vw / vh;
+
+            let sx = 0, sy = 0, sw = vw, sh = vh;
+            if (videoRatio > targetRatio) {
+                // Video is wider than 5:7 -> crop sides
+                sw = Math.round(vh * targetRatio);
+                sx = Math.round((vw - sw) / 2);
+            } else {
+                // Video is taller than 5:7 -> crop top/bottom
+                sh = Math.round(vw / targetRatio);
+                sy = Math.round((vh - sh) / 2);
             }
 
-            canvas.width = w;
-            canvas.height = h;
+            // Cap max height to 1200px for crisp fast AI inspection
+            const maxH = 1200;
+            const outH = Math.min(sh, maxH);
+            const outW = Math.round(outH * targetRatio);
+
+            canvas.width = outW;
+            canvas.height = outH;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(videoEl, 0, 0, w, h);
+            ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, outW, outH);
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-            capturedMimeType = 'image/jpeg';
-            capturedBase64 = dataUrl.split(',')[1];
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            cardImages[activeSide] = {
+                dataUrl: dataUrl,
+                base64: dataUrl.split(',')[1],
+                mimeType: 'image/jpeg'
+            };
 
+            // Stop camera once captured (user can click Retake or switch to Back and click Enable Camera)
             stopCamera();
-            showCapturedPreview(dataUrl);
+            showToast(`Card ${activeSide} captured!`, 'success');
+            refreshScannerUI();
         }
 
         function handleFileSelect(event) {
@@ -570,7 +800,6 @@
 
             const reader = new FileReader();
             reader.onload = (e) => {
-                // Compress/resize via offscreen image to guarantee smooth API upload
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.getElementById('capture-canvas');
@@ -591,43 +820,44 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, w, h);
 
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-                    capturedMimeType = 'image/jpeg';
-                    capturedBase64 = compressedDataUrl.split(',')[1];
-                    showCapturedPreview(compressedDataUrl);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    cardImages[activeSide] = {
+                        dataUrl: compressedDataUrl,
+                        base64: compressedDataUrl.split(',')[1],
+                        mimeType: 'image/jpeg'
+                    };
+
+                    document.getElementById('file-input').value = '';
+                    showToast(`Card ${activeSide} uploaded!`, 'success');
+                    refreshScannerUI();
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function showCapturedPreview(dataUrl) {
-            document.getElementById('camera-view').classList.add('hidden');
-            document.getElementById('upload-view').classList.add('hidden');
-            document.getElementById('capture-btn').classList.add('hidden');
-            document.getElementById('flip-camera-btn').classList.add('hidden');
-
-            const previewView = document.getElementById('preview-view');
-            const imgEl = document.getElementById('captured-image');
-            imgEl.src = dataUrl;
-            previewView.classList.remove('hidden');
-
-            document.getElementById('analyze-btn').classList.remove('hidden');
-            document.getElementById('reset-btn').classList.remove('hidden');
+        function retakeCurrentSide() {
+            cardImages[activeSide] = null;
+            refreshScannerUI();
+            if (currentMode === 'camera') {
+                startCamera();
+            }
         }
 
-        function resetScanner() {
-            capturedBase64 = null;
+        function resetAllCards() {
+            cardImages.front = null;
+            cardImages.back = null;
+            activeSide = 'front';
+            stopCamera();
+
             document.getElementById('file-input').value = '';
             document.getElementById('scan-overlay').classList.add('hidden');
             document.getElementById('result-content').classList.add('hidden');
             document.getElementById('result-loading').classList.add('hidden');
             document.getElementById('result-empty').classList.remove('hidden');
+            document.getElementById('scan-scope-badge').classList.add('hidden');
 
-            switchMode(currentMode);
-            if (currentMode === 'camera') {
-                startCamera();
-            }
+            refreshScannerUI();
         }
 
         // =========================================================================
@@ -641,7 +871,6 @@
                     if (response.ok) {
                         return await response.json();
                     }
-                    // If client error (e.g. 400 Invalid API Key), throw immediately with message
                     if (response.status >= 400 && response.status < 500 && response.status !== 429) {
                         const errData = await response.json().catch(() => ({}));
                         throw new Error(errData?.error?.message || `API Error (${response.status})`);
@@ -658,8 +887,9 @@
         }
 
         async function analyzeCard() {
-            if (!capturedBase64) {
-                showToast('Please capture or upload a card image first.', 'error');
+            if (!cardImages.front) {
+                showToast('Please capture or upload at least the Front of the card.', 'error');
+                selectCardSide('front');
                 return;
             }
 
@@ -674,31 +904,51 @@
             document.getElementById('result-content').classList.add('hidden');
             document.getElementById('result-loading').classList.remove('hidden');
 
+            const hasBackImage = Boolean(cardImages.back);
+
             const systemPrompt = `You are a world-renowned PSA/BGS Pokémon Trading Card Game (TCG) authentication expert. 
-Analyze the provided image carefully to determine if the Pokémon card is REAL (authentic), FAKE (counterfeit/proxy), or NOT_A_CARD (if the image does not show a Pokémon card).
+Analyze the provided Pokémon card image(s) carefully to determine if the card is REAL (authentic), FAKE (counterfeit/proxy), UNCERTAIN (too blurry/glare), or NOT_A_CARD.
 
 Inspect these forensic details closely:
 1. Typography & Fonts: Look for wrong fonts (e.g., Times New Roman/Arial instead of Gill Sans/Futura), incorrect HP font weight, typos, missing accents on "Pokémon", or weird spacing.
 2. Energy Symbols & Icons: Fake cards often have oversized, off-center, or blurry energy symbols inside the circles.
 3. Holofoil & Surface Texture: Full Art, V, VMAX, GX, EX, and ex cards must have distinct fingerprint-like etched texture ridges (not flat glossy sticker shine). Vertical rainbow sheen is a classic sign of fake cards.
-4. Borders & Alignment: Check border thickness, color saturation, washed-out back/front colors, and print quality (pixelated/blurry text).
+4. Front Borders & Alignment: Check border thickness, color saturation, and print crispness.
 5. Copyright & Set Info: Check the bottom copyright text (e.g., "©1995-2023 Nintendo/Creatures Inc./GAME FREAK inc."), illustrator name, and collector number.
+${hasBackImage ? '6. Back of Card Forensics (PROVIDED): Inspect the back Pokéball swirl details, rich navy/royal blue shading contrast between border and inner swirl, centering, and print crispness. Fake cards frequently have washed-out light blue or purplish-blue backs with blurry swirl gradients.' : ''}
 
 Be honest, objective, and thorough. Provide clear reasoning for every checkpoint.`;
+
+            const userParts = [
+                {
+                    text: hasBackImage
+                        ? "Perform a strict forensic authenticity inspection using BOTH the FRONT image and the BACK image of this Pokémon card."
+                        : "Perform a strict forensic authenticity inspection on the FRONT image of this Pokémon card."
+                },
+                { text: "Image 1 (FRONT of card):" },
+                {
+                    inlineData: {
+                        mimeType: cardImages.front.mimeType,
+                        data: cardImages.front.base64
+                    }
+                }
+            ];
+
+            if (hasBackImage) {
+                userParts.push({ text: "Image 2 (BACK of card):" });
+                userParts.push({
+                    inlineData: {
+                        mimeType: cardImages.back.mimeType,
+                        data: cardImages.back.base64
+                    }
+                });
+            }
 
             const payload = {
                 contents: [
                     {
                         role: "user",
-                        parts: [
-                            { text: "Perform a strict forensic authenticity inspection on this Pokémon card image and return the structured verdict." },
-                            {
-                                inlineData: {
-                                    mimeType: capturedMimeType,
-                                    data: capturedBase64
-                                }
-                            }
-                        ]
+                        parts: userParts
                     }
                 ],
                 systemInstruction: {
@@ -756,7 +1006,7 @@ Be honest, objective, and thorough. Provide clear reasoning for every checkpoint
                 }
 
                 const result = JSON.parse(rawText);
-                renderVerificationResult(result);
+                renderVerificationResult(result, hasBackImage);
 
             } catch (error) {
                 console.error("Analysis failed:", error);
@@ -779,11 +1029,15 @@ Be honest, objective, and thorough. Provide clear reasoning for every checkpoint
         // =========================================================================
         // RENDER REPORT UI
         // =========================================================================
-        function renderVerificationResult(result) {
+        function renderVerificationResult(result, usedBackImage) {
             document.getElementById('result-loading').classList.add('hidden');
             document.getElementById('result-empty').classList.add('hidden');
             const content = document.getElementById('result-content');
             content.classList.remove('hidden');
+
+            const scopeBadge = document.getElementById('scan-scope-badge');
+            scopeBadge.classList.remove('hidden');
+            scopeBadge.textContent = usedBackImage ? "Front + Back Scanned" : "Front Only Scanned";
 
             const banner = document.getElementById('verdict-banner');
             const iconBox = document.getElementById('verdict-icon-box');
@@ -791,7 +1045,6 @@ Be honest, objective, and thorough. Provide clear reasoning for every checkpoint
             const badge = document.getElementById('verdict-badge');
             const title = document.getElementById('verdict-title');
 
-            // Style based on Verdict
             if (result.verdict === 'REAL') {
                 banner.className = "p-4 sm:p-5 rounded-2xl border bg-emerald-950/50 border-emerald-500/40 flex items-center justify-between gap-4";
                 iconBox.className = "w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0";
@@ -826,13 +1079,12 @@ Be honest, objective, and thorough. Provide clear reasoning for every checkpoint
             document.getElementById('confidence-score').textContent = `${result.confidence ?? 0}%`;
             document.getElementById('verdict-summary').textContent = result.summary || '';
 
-            // Render Checkpoints
             const list = document.getElementById('checkpoints-list');
             list.innerHTML = '';
 
             (result.checkpoints || []).forEach(cp => {
                 let statusBadge = '';
-                let borderClass = 'border-slate-800';
+                let borderClass = 'border-white/10';
                 if (cp.status === 'PASS') {
                     statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-check mr-1"></i>PASS</span>`;
                     borderClass = 'border-emerald-900/50';
@@ -845,7 +1097,7 @@ Be honest, objective, and thorough. Provide clear reasoning for every checkpoint
                 }
 
                 const item = document.createElement('div');
-                item.className = `p-3 rounded-xl bg-slate-950/60 border ${borderClass}`;
+                item.className = `p-3 rounded-xl bg-slate-950/65 border ${borderClass}`;
                 item.innerHTML = `
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="font-semibold text-xs sm:text-sm text-slate-200">${cp.category}</span>
